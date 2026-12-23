@@ -7,13 +7,12 @@
 cd your-workspace-folder
 git clone https://github.com/qencode-dev/qencode-api-python3-client
 cd qencode-api-python3-client
-pip install -r requirements.txt
-python setup.py install
+pip install .
 ````
 **install from pip**
 
 ````
-sudo pip3 install qencode3
+pip install qencode3
 ````
 
 **Usage**
@@ -46,8 +45,10 @@ task.custom_start(QUERY)
 #getting status
 
 status = task.status()
-or
-status = task.extend_status()
+
+#or always ask the main API server
+
+status = task.main_status()
 ````
 
 ````
@@ -63,10 +64,10 @@ metadata = client.get_metadata(VIDEO_URL)
 from qencode3 import fps_drm, cenc_drm
 
 # getting Fairplay DRM encryption parameters
-encryption_parameters, payload = cenc_drm(DRM_USERNAME, DRW_PASSWORD)
+encryption_parameters, payload = fps_drm(DRM_USERNAME, DRW_PASSWORD)
 
 # getting Widevine and Playready DRM encryption parameters
-encryption_parameters, payload = fps_drm(DRM_USERNAME, DRW_PASSWORD)
+encryption_parameters, payload = cenc_drm(DRM_USERNAME, DRW_PASSWORD)
 
 ````
 
@@ -74,6 +75,8 @@ encryption_parameters, payload = fps_drm(DRM_USERNAME, DRW_PASSWORD)
 **AWS Signed URL**
 
 ````
+from qencode3 import generate_aws_signed_url
+
 source_url = generate_aws_signed_url(region, bucket, object_key, access_key, secret_key, expiration)
 
 ````

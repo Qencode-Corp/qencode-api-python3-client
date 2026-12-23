@@ -1,6 +1,7 @@
 from . task import *
 from qencode3 import QencodeTaskException
 import urllib.request as urllib2
+from . _version import USER_AGENT
 
 class Metadata(Task):
 
@@ -31,7 +32,8 @@ class Metadata(Task):
         if url is None:
             raise QencodeTaskException('No metadata URL found in status response')
 
-        data = urllib2.urlopen(url).read()
+        request = urllib2.Request(url, headers={'User-Agent': USER_AGENT})
+        data = urllib2.urlopen(request).read()
 
         return data
 

@@ -11,7 +11,7 @@ Prerequisites:
   pip install qencode3
 
 Usage:
-  python doverunner_qencode_widevine.py \
+  python doverunner_widevine.py \
     --qencode-api-key YOUR_QENCODE_API_KEY \
     --kms-token YOUR_DOVERUNNER_KMS_TOKEN \
     --content-id my-content-01 \

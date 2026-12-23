@@ -4,16 +4,17 @@
 
 ````
 cd your-workspace-folder
-git clone https://github.com/qencode-dev/qencode-api-python-client
-cd qencode-api-python-client
-pip install -r requirements.txt
-python setup.py install
+git clone https://github.com/qencode-dev/qencode-api-python3-client
+cd qencode-api-python3-client
+pip install .
 ````
 
 **Usage**
 
 ````
-import qencode
+import qencode3
+
+API_KEY = "your-api-key"
 
 params = """
 {"query": {
@@ -27,9 +28,9 @@ params = """
   ]
   }
 }
+"""
 
-client = qencode.client(API_KEY)
-client.create()
+client = qencode3.client(API_KEY)
 
 task = client.create_task()
 task.custom_start(params)
