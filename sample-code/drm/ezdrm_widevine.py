@@ -3,7 +3,7 @@
 
 import sys
 import os.path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), os.path.pardir)))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), os.path.pardir, os.path.pardir)))
 import qencode3
 import time
 import json
@@ -72,7 +72,7 @@ def start_encode():
   print('Start encode. Task: %s' % task.task_token)
 
   while True:
-    status = task.extend_status()
+    status = task.status()
     # print status
     print(json.dumps(status, indent=2, sort_keys=True))
     if status['error'] or status['status'] == 'completed':

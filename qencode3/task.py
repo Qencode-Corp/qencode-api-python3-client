@@ -10,7 +10,7 @@ class Task(object):
   def __init__(self, access_token, connect, debug=False, **kwargs):
     self.connect = connect
     self.status_url = None
-    self.main_status_url = '{0}/{1}/status'.format(self.connect.url, self.connect.version)
+    self.main_status_url = '{0}/{1}/status'.format(self.connect.url.rstrip('/'), self.connect.version)
     self.task_token = None
     self.upload_url = None
     self.access_token = access_token
@@ -69,7 +69,7 @@ class Task(object):
     return self._status()
 
   def main_status(self):
-    return self._status2()
+    return self._main_status()
 
   def progress_changed(self, callback, *args, **kwargs):
     while 1:
@@ -196,14 +196,16 @@ class Task(object):
     return status
 
 
-  # def _status2(self):
-  #   response = self.connect.request('status', {'task_tokens[]': self.task_token})
-  #   if not response['error']:
-  #     res = response['statuses'][self.task_token]
-  #     if res:
-  #       return res
-  #     else:
-  #       return dict(error=True, message='Error getting status')
-  #   else:
-  #     return response
+  def _main_status(self):
+    response = self.connect.post(self.main_status_url, dict(task_tokens=self.task_token))
 
+    if response['error'] == ERROR_BAD_TOKENS:
+      raise ValueError('Bad token: ' + str(self.task_token))
+
+    if response['error']:
+      return response
+
+    if 'statuses' in response and self.task_token in response['statuses']:
+      return response['statuses'][self.task_token]
+
+    return dict(error=True, message='Error getting status')

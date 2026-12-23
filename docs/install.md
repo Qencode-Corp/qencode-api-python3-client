@@ -1,17 +1,16 @@
-##Installation
+## Installation
 
 **install sdk libraries from github**
 
 ````
 cd your-workspace-folder
 git clone https://github.com/qencode-dev/qencode-api-python3-client
-cd qencode-api-python-client
-pip install -r requirements.txt
-python setup.py install
+cd qencode-api-python3-client
+pip install .
 ````
 
 **install from pip**
 
 ````
-sudo pip install qencode3
+pip install qencode3
 ````

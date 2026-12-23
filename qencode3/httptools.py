@@ -3,6 +3,7 @@ import json
 import urllib.request as urllib2
 from urllib.parse import urljoin
 from urllib.parse import urlencode
+from . _version import USER_AGENT
 
 class Http(object):
   def __init__(self, version, url, debug=False):
@@ -15,7 +16,7 @@ class Http(object):
       response = dict(error=True, message='AttributeError: Bad URL: ' + str(url))
       return json.dumps(response)
     data = urlencode(post_data).encode("utf-8")
-    request = urllib2.Request(url, data)
+    request = urllib2.Request(url, data, headers={'User-Agent': USER_AGENT})
     #print('call_server: ', url, data)
     try:
       res = urllib2.urlopen(request)
