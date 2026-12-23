@@ -25,12 +25,12 @@ setup(
     # url=here,
     author='Qencode Developer',
     author_email='team@qencode.com',
-    license='proprietary',
+    license='MIT',
     classifiers=[
         'Development Status :: 5 - Production/Stable',
         'Intended Audience :: Developers',
         'Topic :: Software Development :: Build Tools',
-        'License :: Other/Proprietary License',
+        'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3'
     ],
     keywords='qencode3, qencode.com, cloud.qencode.com',
