@@ -21,7 +21,7 @@ setup(
     description="Qencode client library to easily setup a working solution using Python v3.x.",
     long_description=long_description,
     long_description_content_type='text/markdown',
-    url='https://github.com/qencode-dev/qencode-api-python3-client',
+    url='https://github.com/Qencode-Corp/qencode-api-python3-client',
     # url=here,
     author='Qencode Developer',
     author_email='team@qencode.com',
